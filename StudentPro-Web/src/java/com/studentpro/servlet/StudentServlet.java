@@ -1,7 +1,7 @@
 package com.studentpro.servlet;
 
 import com.studentpro.model.Student;
-import com.studentpro.service.StudentService;
+import com.studentpro.dao.StudentDAO;
 import java.io.File;
 import java.io.IOException;
 import java.util.UUID;
@@ -14,13 +14,14 @@ import javax.servlet.http.*;
 @MultipartConfig(fileSizeThreshold = 1024 * 1024, maxFileSize = 1024 * 1024 * 5, maxRequestSize = 1024 * 1024 * 5 * 5)
 public class StudentServlet extends HttpServlet {
     
-    private final StudentService service = new StudentService();
+    private final StudentDAO dao = new StudentDAO();
     private static final String UPLOAD_DIR = "uploads";
 
     @Override
     protected void doGet(HttpServletRequest request, HttpServletResponse response) 
             throws ServletException, IOException {
         
+        request.setCharacterEncoding("UTF-8");
         String action = request.getParameter("action");
         if (action == null) action = "list";
 
@@ -30,7 +31,7 @@ public class StudentServlet extends HttpServlet {
             String excludeIdStr = request.getParameter("excludeId");
             int excludeId = (excludeIdStr != null && !excludeIdStr.isEmpty()) ? Integer.parseInt(excludeIdStr) : -1;
             
-            String result = service.isDuplicate(checkCin, checkEmail, excludeId);
+            String result = dao.isDuplicate(checkCin, checkEmail, excludeId);
             response.setContentType("text/plain");
             response.getWriter().write(result);
             return;
@@ -39,19 +40,19 @@ public class StudentServlet extends HttpServlet {
         switch (action) {
             case "delete":
                 int id = Integer.parseInt(request.getParameter("id"));
-                service.deleteStudent(id);
+                dao.deleteStudent(id);
                 response.sendRedirect("dashboard.jsp");
                 break;
             case "edit":
                 int editId = Integer.parseInt(request.getParameter("id"));
-                Student s = service.getStudentById(editId);
+                Student s = dao.getStudentById(editId);
                 request.setAttribute("student", s);
                 request.getRequestDispatcher("add-student.jsp").forward(request, response);
                 break;
             case "addPayment":
                 int pId = Integer.parseInt(request.getParameter("id"));
                 double amount = Double.parseDouble(request.getParameter("amount"));
-                service.addPayment(pId, amount);
+                dao.addPayment(pId, amount);
                 response.sendRedirect("dashboard.jsp");
                 break;
             default:
@@ -79,9 +80,11 @@ public class StudentServlet extends HttpServlet {
         String feesStr = request.getParameter("feesPaid");
         String totalFeesStr = request.getParameter("totalFees");
         String existingPhoto = request.getParameter("existingPhoto");
+        String classIdStr = request.getParameter("classId");
 
         int age = (ageStr != null && !ageStr.isEmpty()) ? Integer.parseInt(ageStr) : 0;
         int majorId = (majorIdStr != null && !majorIdStr.isEmpty()) ? Integer.parseInt(majorIdStr) : 0;
+        int classId = (classIdStr != null && !classIdStr.isEmpty()) ? Integer.parseInt(classIdStr) : 0;
         double feesPaid = (feesStr != null && !feesStr.isEmpty()) ? Double.parseDouble(feesStr) : 0.0;
         double totalFees = (totalFeesStr != null && !totalFeesStr.isEmpty()) ? Double.parseDouble(totalFeesStr) : 30000.0;
 
@@ -106,10 +109,10 @@ public class StudentServlet extends HttpServlet {
         if ("updatePassword".equals(action)) {
             String newPassword = request.getParameter("newPassword");
             if (idStr != null && newPassword != null && !newPassword.trim().isEmpty()) {
-                Student currentStudent = service.getStudentById(Integer.parseInt(idStr));
+                Student currentStudent = dao.getStudentById(Integer.parseInt(idStr));
                 if (currentStudent != null) {
                     currentStudent.setPassword(newPassword.trim());
-                    service.updateStudent(currentStudent);
+                    dao.updateStudent(currentStudent);
                     // Update session
                     request.getSession().setAttribute("student", currentStudent);
                 }
@@ -117,16 +120,33 @@ public class StudentServlet extends HttpServlet {
             response.sendRedirect("student-profile.jsp?pwdUpdated=true");
             return;
         }
+        
+        if ("updateProfile".equals(action)) {
+            if (idStr != null) {
+                String profileEmail = request.getParameter("email");
+                String profileTelephone = request.getParameter("telephone");
+                String profileAddress = request.getParameter("address");
+                dao.updateStudentProfile(Integer.parseInt(idStr), profileEmail, profileTelephone, profileAddress);
+                
+                // Update session object
+                Student currentStudent = dao.getStudentById(Integer.parseInt(idStr));
+                request.getSession().setAttribute("student", currentStudent);
+            }
+            response.sendRedirect("student-profile.jsp?profileUpdated=true");
+            return;
+        }
 
         String password = cin; // Le mot de passe par défaut est le CIN
+        String telephone = request.getParameter("telephone"); // For admin dashboard
 
-        Student s = new Student(0, cin, firstName, lastName, email, password, age, address, birthPlace, yearLevel, majorId, fileName, feesPaid, totalFees);
+        Student s = new Student(0, cin, firstName, lastName, email, password, age, address, telephone, birthPlace, yearLevel, majorId, fileName, feesPaid, totalFees);
+        s.setClassId(classId);
         
         if (idStr != null && !idStr.isEmpty()) {
             s.setId(Integer.parseInt(idStr));
-            service.updateStudent(s);
+            dao.updateStudent(s);
         } else {
-            service.addStudent(s);
+            dao.addStudent(s);
         }
         
         response.sendRedirect("dashboard.jsp");

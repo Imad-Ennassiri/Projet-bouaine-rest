@@ -12,14 +12,18 @@
 <head>
     <meta charset="UTF-8">
     <title>Mon Profil | The Student Society</title>
-    <link rel="stylesheet" href="css/style.css?v=4">
+    <link rel="stylesheet" href="css/style.css?v=7">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 </head>
 <body>
     <%@include file="sidebar.jsp" %>
 
     <div class="main-wrapper">
-        <header class="header">
-            <div class="logo-text">The Student <span>Society.</span></div>
+        <header class="page-header">
+            <div>
+                <div class="page-title">Mon <span>Profil.</span></div>
+                <div class="page-subtitle">Gérez vos informations personnelles</div>
+            </div>
         </header>
 
         <div class="section-title">

@@ -2,7 +2,7 @@ package com.studentpro.servlet;
 
 import com.studentpro.model.Admin;
 import com.studentpro.model.Student;
-import com.studentpro.service.StudentService;
+import com.studentpro.dao.StudentDAO;
 import java.io.IOException;
 import javax.servlet.ServletException;
 import javax.servlet.annotation.WebServlet;
@@ -11,7 +11,7 @@ import javax.servlet.http.*;
 @WebServlet("/login")
 public class LoginServlet extends HttpServlet {
     
-    private final StudentService service = new StudentService();
+    private final StudentDAO dao = new StudentDAO();
 
     @Override
     protected void doPost(HttpServletRequest request, HttpServletResponse response) 
@@ -22,7 +22,7 @@ public class LoginServlet extends HttpServlet {
         String role = request.getParameter("role");
         
         if ("student".equals(role)) {
-            Student student = service.studentLogin(user, pass);
+            Student student = dao.studentLogin(user, pass);
             if (student != null) {
                 HttpSession session = request.getSession();
                 session.setAttribute("student", student);
@@ -31,9 +31,19 @@ public class LoginServlet extends HttpServlet {
                 request.setAttribute("error", "Email ou mot de passe étudiant incorrect");
                 request.getRequestDispatcher("login.jsp").forward(request, response);
             }
+        } else if ("teacher".equals(role)) {
+            com.studentpro.model.Teacher teacher = dao.teacherLogin(user, pass);
+            if (teacher != null) {
+                HttpSession session = request.getSession();
+                session.setAttribute("teacher", teacher);
+                response.sendRedirect("teacher-portal.jsp");
+            } else {
+                request.setAttribute("error", "Email ou mot de passe enseignant incorrect");
+                request.getRequestDispatcher("login.jsp").forward(request, response);
+            }
         } else {
-            // Logique Admin via Web Service
-            Admin admin = service.adminLogin(user, pass);
+            // Logique Admin directe
+            Admin admin = dao.adminLogin(user, pass);
             
             if (admin != null) {
                 HttpSession session = request.getSession();

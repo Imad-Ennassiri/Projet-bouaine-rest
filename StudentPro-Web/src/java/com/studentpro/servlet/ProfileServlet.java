@@ -1,7 +1,7 @@
 package com.studentpro.servlet;
 
 import com.studentpro.model.Admin;
-import com.studentpro.service.StudentService;
+import com.studentpro.dao.StudentDAO;
 import java.io.File;
 import java.io.IOException;
 import java.util.UUID;
@@ -14,7 +14,7 @@ import javax.servlet.http.*;
 @MultipartConfig(fileSizeThreshold = 1024 * 1024, maxFileSize = 1024 * 1024 * 5, maxRequestSize = 1024 * 1024 * 5 * 5)
 public class ProfileServlet extends HttpServlet {
     
-    private final StudentService service = new StudentService();
+    private final StudentDAO dao = new StudentDAO();
     private static final String UPLOAD_DIR = "uploads";
 
     @Override
@@ -56,8 +56,8 @@ public class ProfileServlet extends HttpServlet {
         admin.setPhotoPath(fileName);
         if (password != null && !password.isEmpty()) admin.setPassword(password);
 
-        // Appel au Web Service pour mettre à jour l'admin
-        if (service.updateAdmin(admin)) {
+        // Appel direct à la base de données
+        if (dao.updateAdmin(admin)) {
             session.setAttribute("admin", admin);
         }
         

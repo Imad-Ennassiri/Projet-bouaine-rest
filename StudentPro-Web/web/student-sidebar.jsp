@@ -6,28 +6,51 @@
         response.sendRedirect("login.jsp");
         return;
     }
-    String currentUri = request.getRequestURI();
+    String uri  = request.getRequestURI();
+    String sName = currentStudent.getFirstName() + " " + currentStudent.getLastName();
 %>
 <aside class="sidebar">
-    <div class="user-profile-card" style="background: #fcf3f3; border-radius: 20px; padding: 15px; display: flex; align-items: center; margin-bottom: 3rem;">
-        <img src="uploads/<%= currentStudent.getPhotoPath() %>" class="student-photo" style="width: 50px; height: 50px; margin-right: 15px; margin-bottom: 0;" onerror="this.src='https://ui-avatars.com/api/?name=<%= currentStudent.getFirstName() %>+<%= currentStudent.getLastName() %>&background=8b0000&color=fff'">
-        <div class="info">
-            <span style="font-size: 0.65rem; text-transform: uppercase; letter-spacing: 1px; color: var(--sun-warm); font-weight: 800; display: block;"><%= currentStudent.getYearLevel() %></span>
-            <span class="name" style="font-size: 0.9rem;"><%= currentStudent.getFirstName() %> <%= currentStudent.getLastName() %></span>
-        </div>
-    </div>
-    
-    <div style="display: flex; flex-direction: column; gap: 10px;">
-        <a href="student-portal.jsp" class="role-btn <%= currentUri.contains("student-portal.jsp") ? "active" : "" %>" style="text-decoration: none; display: flex; align-items: center; gap: 15px; padding: 15px 20px;">
-            <i class="fas fa-home"></i> Accueil
-        </a>
-        <a href="student-profile.jsp" class="role-btn <%= currentUri.contains("student-profile.jsp") ? "active" : "" %>" style="text-decoration: none; display: flex; align-items: center; gap: 15px; padding: 15px 20px;">
-            <i class="fas fa-user"></i> Mon Profil
-        </a>
+    <!-- Brand -->
+    <div class="sb-brand">
+        <div class="sb-brand-title">Student<span>Pro.</span></div>
+        <div class="sb-brand-sub">Espace Étudiant</div>
     </div>
 
-    <div style="margin-top: auto; padding-top: 2rem; border-top: 1px solid #f5f5f5;">
-        <a href="logout.jsp" style="text-decoration: none; color: #e74c3c; font-weight: 700; font-size: 0.85rem; display: flex; align-items: center; gap: 15px; padding: 15px 20px;">
+    <!-- User card -->
+    <div class="sb-user">
+        <img src="uploads/<%= currentStudent.getPhotoPath() %>"
+             onerror="this.src='https://ui-avatars.com/api/?name=<%= currentStudent.getFirstName().replace(" ","+") %>+<%= currentStudent.getLastName().replace(" ","+") %>&background=e63946&color=fff&bold=true'"
+             alt="<%= sName %>">
+        <div class="sb-user-info">
+            <span class="sb-user-role"><i class="fas fa-user-graduate" style="margin-right:4px;font-size:0.55rem;"></i><%= currentStudent.getYearLevel() %></span>
+            <span class="sb-user-name"><%= sName %></span>
+        </div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="sb-nav">
+        <div class="sb-nav-label">Mon Espace</div>
+
+        <a href="student-portal.jsp" class="sb-link <%= uri.contains("student-portal.jsp") ? "active" : "" %>">
+            <i class="fas fa-home"></i> Accueil
+        </a>
+        <a href="student-profile.jsp" class="sb-link <%= uri.contains("student-profile.jsp") ? "active" : "" %>">
+            <i class="fas fa-user"></i> Mon Profil
+        </a>
+    </nav>
+
+    <!-- Info card -->
+    <div style="margin:0 1rem 1rem; padding:1rem; background:rgba(244,162,97,0.08); border:1px solid rgba(244,162,97,0.15); border-radius:14px;">
+        <div style="font-size:0.68rem; font-weight:800; text-transform:uppercase; letter-spacing:1.5px; color:rgba(244,162,97,0.7); margin-bottom:6px;">Filière</div>
+        <div style="font-size:0.88rem; font-weight:700; color:rgba(255,255,255,0.8);"><%= currentStudent.getMajorName() != null ? currentStudent.getMajorName() : "—" %></div>
+        <% if(currentStudent.getClassName() != null && !currentStudent.getClassName().isEmpty()) { %>
+        <div style="font-size:0.8rem; color:rgba(255,255,255,0.45); margin-top:3px;"><%= currentStudent.getClassName() %></div>
+        <% } %>
+    </div>
+
+    <!-- Footer -->
+    <div class="sb-footer">
+        <a href="logout.jsp" class="sb-logout">
             <i class="fas fa-sign-out-alt"></i> Déconnexion
         </a>
     </div>

@@ -1,0 +1,15 @@
+# NetBeans specific
+**/build/
+**/dist/
+**/nbproject/private/
+**/nbproject/build-impl.xml
+
+# Compiled class files
+**/*.class
+
+# Log files
+*.log
+
+# OS files
+.DS_Store
+Thumbs.db

@@ -3,34 +3,56 @@
 <%
     Admin currentAdmin = (Admin) session.getAttribute("admin");
     String photo = (currentAdmin != null && currentAdmin.getPhotoPath() != null) ? currentAdmin.getPhotoPath() : "default-admin.png";
-    String name = (currentAdmin != null && currentAdmin.getFullName() != null) ? currentAdmin.getFullName() : "Admin";
+    String name  = (currentAdmin != null && currentAdmin.getFullName() != null) ? currentAdmin.getFullName() : "Admin";
+    String uri   = request.getRequestURI();
 %>
 <aside class="sidebar">
-    <div class="user-profile-card" style="background: #fcf3f3; border-radius: 20px; padding: 15px; display: flex; align-items: center; margin-bottom: 3rem;">
-        <img src="uploads/<%= photo %>" class="student-photo" style="width: 50px; height: 50px; margin-right: 15px; margin-bottom: 0;" onerror="this.src='https://ui-avatars.com/api/?name=<%= name %>&background=8b0000&color=fff'">
-        <div class="info">
-            <span style="font-size: 0.65rem; text-transform: uppercase; letter-spacing: 1px; color: var(--sun-warm); font-weight: 800; display: block;">Administrateur</span>
-            <span class="name" style="font-size: 0.9rem;"><%= name %></span>
-        </div>
-    </div>
-    
-    <div style="display: flex; flex-direction: column; gap: 10px;">
-        <a href="dashboard.jsp" class="role-btn <%= request.getRequestURI().contains("dashboard.jsp") ? "active" : "" %>" style="text-decoration: none; display: flex; align-items: center; gap: 15px; padding: 15px 20px;">
-            <i class="fas fa-th-large"></i> Dashboard
-        </a>
-        <a href="add-student.jsp" class="role-btn <%= request.getRequestURI().contains("add-student.jsp") ? "active" : "" %>" style="text-decoration: none; display: flex; align-items: center; gap: 15px; padding: 15px 20px;">
-            <i class="fas fa-user-plus"></i> Inscriptions
-        </a>
-        <a href="manage-majors.jsp" class="role-btn <%= request.getRequestURI().contains("manage-majors.jsp") ? "active" : "" %>" style="text-decoration: none; display: flex; align-items: center; gap: 15px; padding: 15px 20px;">
-            <i class="fas fa-university"></i> Filières
-        </a>
-        <a href="profile.jsp" class="role-btn <%= request.getRequestURI().contains("profile.jsp") ? "active" : "" %>" style="text-decoration: none; display: flex; align-items: center; gap: 15px; padding: 15px 20px;">
-            <i class="fas fa-user-shield"></i> Profil
-        </a>
+    <!-- Brand -->
+    <div class="sb-brand">
+        <div class="sb-brand-title">Student<span>Pro.</span></div>
+        <div class="sb-brand-sub">Espace Administration</div>
     </div>
 
-    <div style="margin-top: auto; padding-top: 2rem; border-top: 1px solid #f5f5f5;">
-        <a href="logout.jsp" style="text-decoration: none; color: #e74c3c; font-weight: 700; font-size: 0.85rem; display: flex; align-items: center; gap: 15px; padding: 15px 20px;">
+    <!-- User card -->
+    <div class="sb-user">
+        <img src="uploads/<%= photo %>"
+             onerror="this.src='https://ui-avatars.com/api/?name=<%= name.replace(" ","+") %>&background=e63946&color=fff&bold=true'"
+             alt="<%= name %>">
+        <div class="sb-user-info">
+            <span class="sb-user-role"><i class="fas fa-shield-alt" style="margin-right:4px;font-size:0.55rem;"></i>Administrateur</span>
+            <span class="sb-user-name"><%= name %></span>
+        </div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="sb-nav">
+        <div class="sb-nav-label">Menu Principal</div>
+
+        <a href="dashboard.jsp" class="sb-link <%= uri.contains("dashboard.jsp") ? "active" : "" %>">
+            <i class="fas fa-th-large"></i> Dashboard
+        </a>
+        <a href="add-student.jsp" class="sb-link <%= uri.contains("add-student.jsp") ? "active" : "" %>">
+            <i class="fas fa-user-plus"></i> Inscriptions
+        </a>
+        <a href="manage-majors.jsp" class="sb-link <%= uri.contains("manage-majors.jsp") ? "active" : "" %>">
+            <i class="fas fa-university"></i> Filières
+        </a>
+        <a href="manage-teachers.jsp" class="sb-link <%= uri.contains("manage-teachers.jsp") ? "active" : "" %>">
+            <i class="fas fa-chalkboard-teacher"></i> Enseignants
+        </a>
+        <a href="manage-classes.jsp" class="sb-link <%= uri.contains("manage-classes.jsp") ? "active" : "" %>">
+            <i class="fas fa-graduation-cap"></i> Classes
+        </a>
+
+        <div class="sb-nav-label">Compte</div>
+        <a href="profile.jsp" class="sb-link <%= uri.contains("profile.jsp") ? "active" : "" %>">
+            <i class="fas fa-user-shield"></i> Mon Profil
+        </a>
+    </nav>
+
+    <!-- Footer -->
+    <div class="sb-footer">
+        <a href="logout.jsp" class="sb-logout">
             <i class="fas fa-sign-out-alt"></i> Déconnexion
         </a>
     </div>

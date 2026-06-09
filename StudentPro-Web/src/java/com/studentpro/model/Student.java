@@ -1,8 +1,5 @@
 package com.studentpro.model;
 
-import javax.xml.bind.annotation.XmlRootElement;
-
-@XmlRootElement
 public class Student {
     private int id;
     private String cin;
@@ -12,6 +9,7 @@ public class Student {
     private String password;
     private int age;
     private String address;
+    private String telephone;
     private String birthPlace;
     private String yearLevel;
     private int majorId;
@@ -20,10 +18,12 @@ public class Student {
     private double feesPaid;
     private double totalFees;
     private double average;
+    private int classId;
+    private String className;
 
     public Student() {}
 
-    public Student(int id, String cin, String firstName, String lastName, String email, String password, int age, String address, String birthPlace, String yearLevel, int majorId, String photoPath, double feesPaid, double totalFees) {
+    public Student(int id, String cin, String firstName, String lastName, String email, String password, int age, String address, String telephone, String birthPlace, String yearLevel, int majorId, String photoPath, double feesPaid, double totalFees) {
         this.id = id;
         this.cin = cin;
         this.firstName = firstName;
@@ -32,6 +32,7 @@ public class Student {
         this.password = password;
         this.age = age;
         this.address = address;
+        this.telephone = telephone;
         this.birthPlace = birthPlace;
         this.yearLevel = yearLevel;
         this.majorId = majorId;
@@ -65,6 +66,9 @@ public class Student {
     public String getAddress() { return address; }
     public void setAddress(String address) { this.address = address; }
 
+    public String getTelephone() { return telephone; }
+    public void setTelephone(String telephone) { this.telephone = telephone; }
+
     public String getBirthPlace() { return birthPlace; }
     public void setBirthPlace(String birthPlace) { this.birthPlace = birthPlace; }
 
@@ -96,4 +100,10 @@ public class Student {
 
     public double getAverage() { return average; }
     public void setAverage(double average) { this.average = average; }
+
+    public int getClassId() { return classId; }
+    public void setClassId(int classId) { this.classId = classId; }
+
+    public String getClassName() { return className; }
+    public void setClassName(String className) { this.className = className; }
 }
